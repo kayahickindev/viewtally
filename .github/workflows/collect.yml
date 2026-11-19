@@ -1,0 +1,85 @@
+name: collect
+
+# Runs the collector every 3 hours at :20 New York time (02:20, 05:20, ...,
+# 23:20). GitHub schedules in UTC, so this fires at both the winter and the
+# summer UTC hours and the first step skips the hour that is not a slot.
+#
+# Off by default: scheduled runs are skipped, and use no runner minutes, until
+# the repository variable COLLECT_ENABLED is set to true. A run also stops at
+# its first step until the SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY secrets
+# exist. Without SCRAPECREATORS_API_KEY only TikTok is read (free).
+# Optional secrets: WORKSPACE_ID, APP_URL, TRACKING_WARM_SECRET.
+# Optional repository variables: the SC_* credit limits in .env.example.
+on:
+  schedule:
+    - cron: "20 0,1,3,4,6,7,9,10,12,13,15,16,18,19,21,22 * * *"
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "Extra collector arguments, for example --dry-run or --mode=full"
+        required: false
+        default: ""
+
+# One collector at a time; a run still going makes the next one wait.
+concurrency:
+  group: collector
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: vars.COLLECT_ENABLED == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+      WORKSPACE_ID: ${{ secrets.WORKSPACE_ID }}
+      APP_URL: ${{ secrets.APP_URL }}
+      TRACKING_WARM_SECRET: ${{ secrets.TRACKING_WARM_SECRET }}
+      SC_MAX_CREDITS: ${{ vars.SC_MAX_CREDITS }}
+      SC_CAP_TIKTOK: ${{ vars.SC_CAP_TIKTOK }}
+      SC_CAP_INSTAGRAM: ${{ vars.SC_CAP_INSTAGRAM }}
+      SC_CAP_FACEBOOK: ${{ vars.SC_CAP_FACEBOOK }}
+      SC_CAP_INSTAGRAM_CATCHUP: ${{ vars.SC_CAP_INSTAGRAM_CATCHUP }}
+      SC_DAILY_CREDIT_BUDGET: ${{ vars.SC_DAILY_CREDIT_BUDGET }}
+      SC_CREDIT_FLOOR: ${{ vars.SC_CREDIT_FLOOR }}
+    steps:
+      - id: gate
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not set: nothing to do."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          hour=$(TZ=America/New_York date +%-H)
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            case " 2 5 8 11 14 17 20 23 " in
+              *" $hour "*) ;;
+              *) echo "$hour:xx New York is not a collect slot."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.run == 'true'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The collector refuses any other yt-dlp version (YTDLP_VERSION in collect.ts).
+      - if: steps.gate.outputs.run == 'true'
+        run: pip install "yt-dlp[default,curl-cffi]==2026.10.26"
+      - if: steps.gate.outputs.run == 'true'
+        run: bun install --frozen-lockfile
+      - if: steps.gate.outputs.run == 'true'
+        env:
+          ARGS: ${{ github.event.inputs.args }}
+        # ARGS is split into words on purpose.
+        run: bun scripts/tracking/collect.ts $ARGS

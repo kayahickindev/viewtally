@@ -1,0 +1,15 @@
+creator,platform,posted,views_day30,bonus,title,link
+"Smith, Jo",instagram,2026-09-02,98891,20.00,"she said ""wow"", twice",https://x.test/1
+"Smith, Jo",instagram,2026-09-12,1000000,1000.00,plain caption,https://x.test/2
+"Jo ""JJ"" Lee",instagram,2026-09-03,,0.01,"first line
+second line",https://x.test/3
+"Jo ""JJ"" Lee",tiktok,2026-09-03,0,25.50,"carriage
+return",https://x.test/4
+"'=HYPERLINK(""http://evil"")",instagram,2026-09-04,5,9.99,'+1 555 0100,https://x.test/5
+"'=HYPERLINK(""http://evil"")",instagram,2026-09-05,6,10.50,'-minus lead,https://x.test/6
+"'=HYPERLINK(""http://evil"")",instagram,2026-09-06,7,123.45,'@SUM(A1:A9),https://x.test/7
+"'=HYPERLINK(""http://evil"")",instagram,2026-09-07,8,0.50,'	tab lead,https://x.test/8
+"'=HYPERLINK(""http://evil"")",instagram,2026-09-07,9,0.05,'-5,https://x.test/9
+Zoë 🌟 日本,youtube,2026-09-08,42,25.00,,
+Zoë 🌟 日本,instagram,2026-09-30,12,75.00,,"https://x.test/é?a=1,2"
+'@at,instagram,2026-09-09,3,0.10,Ünïcödé ✓,https://x.test/11

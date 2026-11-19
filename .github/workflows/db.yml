@@ -1,0 +1,64 @@
+name: database
+
+# Optional: starts a local Supabase stack in the runner, applies every
+# migration, runs the pgTAP tests in supabase/tests, checks the committed
+# database types, and runs the integration suites that need a real database.
+# It never touches a hosted project and needs no secrets.
+on:
+  pull_request:
+    paths:
+      - "supabase/**"
+      - "src/lib/tracking/**"
+      - "src/integrations/supabase/**"
+      - "scripts/tracking/**"
+      - "scripts/ci/**"
+      - "package.json"
+      - "bun.lock"
+      - ".github/workflows/db.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: db-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  migrations-and-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # Turns on the suites gated on a local stack. Their database container
+      # is supabase_db_<project_id from supabase/config.toml>.
+      LOCAL_SUPABASE_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.117.0
+      - run: supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+      - run: supabase test db
+      - run: supabase db lint --level warning --fail-on error
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --frozen-lockfile
+      # The committed database types must match the migrations.
+      - run: bun run db:types && git diff --exit-code -- src/integrations/supabase/types.ts
+      # One suite per step: they share the stack. count-mid-run opens a
+      # collector run every workspace on the stack sees, so nothing runs beside it.
+      - run: scripts/ci/stack-suite.sh src/lib/tracking/api/day30.integration.test.ts
+        timeout-minutes: 3
+      - run: scripts/ci/stack-suite.sh src/lib/tracking/api/count-mid-run.integration.test.ts
+        timeout-minutes: 3
+      - run: scripts/ci/stack-suite.sh src/lib/tracking/api/accounts-write.integration.test.ts
+        timeout-minutes: 3
+      - run: scripts/ci/stack-suite.sh scripts/tracking/restricted-reels.integration.test.ts
+        timeout-minutes: 3
+      - run: scripts/ci/stack-suite.sh scripts/tracking/read-tracked.integration.test.ts
+        timeout-minutes: 3
+      - run: scripts/ci/stack-suite.sh src/lib/tracking/api/videos-server-only.integration.test.ts
+        timeout-minutes: 3
+      - run: scripts/ci/stack-suite.sh src/lib/tracking/payouts/attribution.integration.test.ts
+        timeout-minutes: 3

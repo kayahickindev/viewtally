@@ -1,0 +1,16 @@
+# Local stack id only; link a hosted project with `supabase link --project-ref <ref>`.
+project_id = "viewtally"
+
+[api]
+# The app reads the tracker through supabase.schema("tracking").
+schemas = ["public", "graphql_public", "tracking"]
+extra_search_path = ["public", "extensions"]
+
+# Auth for the local stack. A hosted project's auth settings live in its
+# dashboard; `supabase config push` is not needed for the schema.
+[auth]
+site_url = "http://localhost:8080"
+additional_redirect_urls = ["http://localhost:8080/**", "http://127.0.0.1:8080/**"]
+# Accounts are invited only: an owner adds people from Settings > Team, and
+# they sign in with the emailed link.
+enable_signup = false

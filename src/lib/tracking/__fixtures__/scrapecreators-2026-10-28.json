@@ -1,0 +1,376 @@
+{
+  "_note": "Trimmed ScrapeCreators response shapes with synthetic ids, captions and counts. Reel CReel000007 pairs with Facebook reel 1083900000000001.",
+  "igPosts": {
+    "success": true,
+    "credits_charged": 1,
+    "more_available": true,
+    "next_max_id": "web:SAMPLECURSOR0001",
+    "items": [
+      {
+        "pk": "3917900000000000001",
+        "code": "CReel000002",
+        "product_type": "clips",
+        "media_type": 2,
+        "taken_at": 1781187312,
+        "created_at": "2026-06-11T14:15:12.000Z",
+        "like_count": 2800,
+        "comment_count": 2100,
+        "play_count": 85000,
+        "ig_play_count": 85000,
+        "video_duration": 94.314667,
+        "clips_metadata": {
+          "music_info": null,
+          "original_sound_info": {
+            "original_audio_title": "Original audio"
+          }
+        },
+        "caption": {
+          "text": "Sample reel one: a short story in three parts"
+        },
+        "user": {
+          "username": "charlie_creator"
+        },
+        "display_uri": "https://scontent.cdninstagram.com/ig-cover.jpg"
+      },
+      {
+        "pk": "3891900000000000001",
+        "code": "CReel000001",
+        "product_type": "clips",
+        "media_type": 2,
+        "taken_at": 1778088102,
+        "created_at": "2026-05-06T17:21:42.000Z",
+        "like_count": 4300,
+        "comment_count": 860,
+        "play_count": 82000,
+        "ig_play_count": 82000,
+        "video_duration": 104.021332,
+        "clips_metadata": {
+          "music_info": null,
+          "original_sound_info": {
+            "original_audio_title": "Original audio"
+          }
+        },
+        "caption": {
+          "text": "Sample reel two: answering a follower question"
+        },
+        "user": {
+          "username": "charlie_creator"
+        }
+      },
+      {
+        "pk": "3832900000000000001",
+        "code": "CPost000001",
+        "product_type": "carousel_container",
+        "media_type": 8,
+        "taken_at": 1771083616,
+        "created_at": "2026-02-14T15:40:16.000Z",
+        "like_count": 120,
+        "comment_count": 90,
+        "caption": {
+          "text": "Sample carousel: five tips for posting"
+        },
+        "user": {
+          "username": "charlie_creator"
+        },
+        "clips_metadata": {
+          "music_info": null,
+          "original_sound_info": {
+            "original_audio_title": null
+          }
+        }
+      },
+      {
+        "pk": "4017900000000000001",
+        "code": "CReel000008",
+        "product_type": "clips",
+        "media_type": 2,
+        "taken_at": 1793201580,
+        "created_at": "2026-10-28T15:33:00.000Z",
+        "like_count": 300,
+        "comment_count": 15,
+        "play_count": 7400,
+        "ig_play_count": 7400,
+        "video_duration": 414.056793,
+        "clips_metadata": {
+          "music_info": null,
+          "original_sound_info": {
+            "original_audio_title": "Original audio"
+          }
+        },
+        "caption": {
+          "text": "Sample reel four: the long version"
+        },
+        "user": {
+          "username": "charlie_creator"
+        }
+      }
+    ]
+  },
+  "igPost": {
+    "success": true,
+    "credits_charged": 1,
+    "data": {
+      "xdt_shortcode_media": {
+        "shortcode": "CReel000007",
+        "video_play_count": 28000,
+        "video_duration": 146.47,
+        "taken_at_timestamp": 1792541707,
+        "comment_count": 80,
+        "product_type": "clips",
+        "owner": {
+          "username": "charlie_creator"
+        },
+        "edge_media_preview_like": {
+          "count": 1000
+        },
+        "edge_media_to_caption": {
+          "edges": [
+            {
+              "node": {
+                "text": "caption"
+              }
+            }
+          ]
+        },
+        "display_url": "https://scontent.cdninstagram.com/ig-post.jpg"
+      }
+    }
+  },
+  "igProfile": {
+    "success": true,
+    "credits_charged": 1,
+    "data": {
+      "user": {
+        "id": "1000000001",
+        "username": "lima.creator",
+        "full_name": "Lima",
+        "edge_followed_by": {
+          "count": 28000
+        },
+        "edge_follow": {
+          "count": 49
+        },
+        "edge_owner_to_timeline_media": {
+          "count": 600
+        }
+      }
+    }
+  },
+  "fbReels": {
+    "success": true,
+    "credits_charged": 1,
+    "cursor": "c1",
+    "next_page_id": "p2",
+    "reels": [
+      {
+        "id": "UzpfSTYxNTAwMDAwMDAwMDAxOlZLOjE2Njc5MDAwMDAwMDAwMDE=",
+        "post_id": "122290000000000010",
+        "creation_time": "2026-10-22T18:55:17.000Z",
+        "url": "https://www.facebook.com/reel/1667900000000001",
+        "view_count": 58000,
+        "description": "Sample Facebook reel 10",
+        "video_id": "1667900000000001",
+        "play_time_in_ms": 360790
+      },
+      {
+        "id": "UzpfSTYxNTAwMDAwMDAwMDAxOlZLOjE4MjI5MDAwMDAwMDAwMDE=",
+        "post_id": "122290000000000009",
+        "creation_time": "2026-10-22T13:07:16.000Z",
+        "url": "https://www.facebook.com/reel/1822900000000001",
+        "view_count": 110000,
+        "description": "Sample Facebook reel 9",
+        "video_id": "1822900000000001",
+        "play_time_in_ms": 392416
+      },
+      {
+        "id": "UzpfSTYxNTAwMDAwMDAwMDAxOlZLOjI1OTQ5MDAwMDAwMDAwMDE=",
+        "post_id": "122290000000000008",
+        "creation_time": "2026-10-21T11:10:08.000Z",
+        "url": "https://www.facebook.com/reel/2594900000000001",
+        "view_count": 60000,
+        "description": "Sample Facebook reel 8",
+        "video_id": "2594900000000001",
+        "play_time_in_ms": 596938
+      },
+      {
+        "id": "UzpfSTYxNTAwMDAwMDAwMDAxOlZLOjEwODM5MDAwMDAwMDAwMDE=",
+        "post_id": "122290000000000007",
+        "creation_time": "2026-10-21T00:15:09.000Z",
+        "url": "https://www.facebook.com/reel/1083900000000001",
+        "view_count": 32000,
+        "description": "Sample Facebook reel 7",
+        "video_id": "1083900000000001",
+        "play_time_in_ms": 146470,
+        "thumbnail": "https://scontent.xx.fbcdn.net/fb-reel.jpg"
+      },
+      {
+        "id": "UzpfSTYxNTAwMDAwMDAwMDAxOlZLOjM4Njg5MDAwMDAwMDAwMDE=",
+        "post_id": "122290000000000006",
+        "creation_time": "2026-10-20T18:30:11.000Z",
+        "url": "https://www.facebook.com/reel/3868900000000001",
+        "view_count": 27000,
+        "description": "Sample Facebook reel 6",
+        "video_id": "3868900000000001",
+        "play_time_in_ms": 399545
+      },
+      {
+        "id": "UzpfSTYxNTAwMDAwMDAwMDAxOlZLOjE0Nzg5MDAwMDAwMDAwMDE=",
+        "post_id": "122290000000000005",
+        "creation_time": "2026-10-20T11:35:11.000Z",
+        "url": "https://www.facebook.com/reel/1478900000000001",
+        "view_count": 151000,
+        "description": "Sample Facebook reel 5",
+        "video_id": "1478900000000001",
+        "play_time_in_ms": 373515
+      },
+      {
+        "id": "UzpfSTYxNTAwMDAwMDAwMDAxOlZLOjQ2NjQ5MDAwMDAwMDAwMDE=",
+        "post_id": "122290000000000004",
+        "creation_time": "2026-10-20T01:10:11.000Z",
+        "url": "https://www.facebook.com/reel/4664900000000001",
+        "view_count": 22000,
+        "description": "Sample Facebook reel 4",
+        "video_id": "4664900000000001",
+        "play_time_in_ms": 299350
+      },
+      {
+        "id": "UzpfSTYxNTAwMDAwMDAwMDAxOlZLOjMzNDQ5MDAwMDAwMDAwMDE=",
+        "post_id": "122290000000000003",
+        "creation_time": "2026-10-19T13:50:19.000Z",
+        "url": "https://www.facebook.com/reel/3344900000000001",
+        "view_count": 55000,
+        "description": "Sample Facebook reel 3",
+        "video_id": "3344900000000001",
+        "play_time_in_ms": 313608
+      },
+      {
+        "id": "UzpfSTYxNTAwMDAwMDAwMDAxOlZLOjE3NDI5MDAwMDAwMDAwMDE=",
+        "post_id": "122290000000000002",
+        "creation_time": "2026-10-19T05:40:15.000Z",
+        "url": "https://www.facebook.com/reel/1742900000000001",
+        "view_count": 82000,
+        "description": "Sample Facebook reel 2",
+        "video_id": "1742900000000001",
+        "play_time_in_ms": 399870
+      },
+      {
+        "id": "UzpfSTYxNTAwMDAwMDAwMDAxOlZLOjI5ODY5MDAwMDAwMDAwMDE=",
+        "post_id": "122290000000000001",
+        "creation_time": "2026-10-18T21:09:21.000Z",
+        "url": "https://www.facebook.com/reel/2986900000000001",
+        "view_count": 370000,
+        "description": "Sample Facebook reel 1",
+        "video_id": "2986900000000001",
+        "play_time_in_ms": 399520
+      }
+    ]
+  },
+  "fbPost": {
+    "success": true,
+    "credits_charged": 1,
+    "post_id": "122290000000000007",
+    "like_count": 1000,
+    "comment_count": 42,
+    "share_count": 140,
+    "view_count": 32000,
+    "creation_time": "2026-10-21T00:15:09.000Z",
+    "url": "https://www.facebook.com/reel/1083900000000001",
+    "description": "d",
+    "video": {
+      "length_in_second": 146.47,
+      "thumbnail": "https://scontent.xx.fbcdn.net/fb-post.jpg"
+    }
+  },
+  "fbProfile": {
+    "success": true,
+    "credits_charged": 1,
+    "id": "61500000000001",
+    "name": "Sample Page",
+    "url": "https://www.facebook.com/p/Sample-Page-61500000000001/",
+    "likeCount": 490000,
+    "followerCount": 490000
+  },
+  "adLibrary": {
+    "success": true,
+    "credits_charged": 1,
+    "searchResults": [
+      {
+        "page_id": "1044900000000001",
+        "category": "Business",
+        "likes": 320000,
+        "verification": "NOT_VERIFIED",
+        "name": "Julietcreator",
+        "country": null,
+        "entity_type": "PERSON_PROFILE",
+        "ig_username": "julietcreator",
+        "ig_followers": 850000,
+        "ig_verification": false,
+        "page_alias": "",
+        "page_is_deleted": false
+      },
+      {
+        "page_id": "934590000000001",
+        "category": "Digital creator",
+        "likes": 50000,
+        "verification": "NOT_VERIFIED",
+        "name": "julietcreator",
+        "country": null,
+        "entity_type": "PERSON_PROFILE",
+        "ig_username": null,
+        "ig_followers": null,
+        "ig_verification": null,
+        "page_alias": "",
+        "page_is_deleted": false
+      },
+      {
+        "page_id": "909190000000001",
+        "category": "Digital creator",
+        "likes": 18000,
+        "verification": "NOT_VERIFIED",
+        "name": "Julietcreator",
+        "country": null,
+        "entity_type": "PERSON_PROFILE",
+        "ig_username": null,
+        "ig_followers": null,
+        "ig_verification": null,
+        "page_alias": "",
+        "page_is_deleted": false
+      },
+      {
+        "page_id": "940590000000001",
+        "category": "Digital creator",
+        "likes": 2000,
+        "verification": "NOT_VERIFIED",
+        "name": "juliet.creator",
+        "country": null,
+        "entity_type": "PERSON_PROFILE",
+        "ig_username": null,
+        "ig_followers": null,
+        "ig_verification": null,
+        "page_alias": "",
+        "page_is_deleted": false
+      }
+    ]
+  },
+  "tiktokVideo": {
+    "success": true,
+    "credits_charged": 1,
+    "aweme_detail": {
+      "aweme_id": "7700900000000000001",
+      "statistics": {
+        "aweme_id": "7700900000000000001",
+        "collect_count": 10,
+        "comment_count": 1,
+        "digg_count": 34,
+        "download_count": 0,
+        "forward_count": 0,
+        "lose_comment_count": 0,
+        "lose_count": 0,
+        "play_count": 700,
+        "repost_count": 0,
+        "share_count": 1,
+        "whatsapp_share_count": 0
+      }
+    }
+  }
+}

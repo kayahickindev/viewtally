@@ -1,0 +1,197 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-field: var(--field);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-primary-glow: var(--primary-glow);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  /*
+   * Light: shadcn's slate theme plus Tailwind purple-600 as the brand
+   * colour.
+   */
+  --radius: 0.5rem;
+  --background: oklch(1 0 0); /* white */
+  --foreground: oklch(0.136 0.036 259.2); /* #020817 */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.136 0.036 259.2);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.136 0.036 259.2);
+  --primary: oklch(0.558 0.252 302.3); /* purple-600 */
+  --primary-foreground: oklch(1 0 0);
+  --primary-glow: oklch(0.627 0.233 303.9); /* purple-500 */
+  --secondary: oklch(0.968 0.007 247.9); /* slate-100 */
+  --secondary-foreground: oklch(0.208 0.04 265.8);
+  --muted: oklch(0.968 0.007 247.9);
+  /* One step under slate-500 so it clears 4.5:1 on --muted (slate-500 is 4.34:1). */
+  --muted-foreground: oklch(0.537 0.041 257.4);
+  --accent: oklch(0.968 0.007 247.9);
+  --accent-foreground: oklch(0.208 0.04 265.8); /* slate-900 */
+  --destructive: oklch(0.577 0.245 27.3); /* red-600: 4.8:1 as text on white */
+  --destructive-foreground: oklch(0.984 0.003 247.9);
+  --success: oklch(0.723 0.192 149.6); /* green-500 */
+  --warning: oklch(0.769 0.165 70.1); /* amber-500 */
+  --border: oklch(0.929 0.013 255.5); /* slate-200 */
+  --input: oklch(0.929 0.013 255.5);
+  --field: oklch(0.869 0.02 252.9); /* slate-300: text inputs */
+  --ring: oklch(0.136 0.036 259.2);
+  --chart-1: oklch(0.558 0.252 302.3);
+  --chart-2: oklch(0.627 0.17 149.2);
+  --chart-3: oklch(0.769 0.165 70.1);
+  --chart-4: oklch(0.637 0.208 25.3);
+  --chart-5: oklch(0.546 0.215 262.9);
+  /* DM stats series (Runs, Link DMs, Clicks), checked for colour-blind separation and contrast. */
+  --dm-series-1: oklch(0.558 0.252 302.3);
+  --dm-series-2: oklch(0.66 0.15 70);
+  --dm-series-3: oklch(0.55 0.15 220);
+  --sidebar: oklch(0.984 0.003 247.9); /* slate-50 */
+  --sidebar-foreground: oklch(0.554 0.041 257.4); /* slate-500 */
+  --sidebar-primary: oklch(0.558 0.252 302.3);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.929 0.013 255.5); /* slate-200: hover and the active pill */
+  --sidebar-accent-foreground: oklch(0.21 0.006 285.9); /* zinc-900 */
+  --sidebar-border: oklch(0.929 0.013 255.5);
+  --sidebar-ring: oklch(0.546 0.215 262.9);
+  --gradient-hero: radial-gradient(
+    ellipse at top,
+    oklch(0.558 0.252 302.3 / 0.16),
+    transparent 60%
+  );
+  --gradient-primary: linear-gradient(135deg, oklch(0.558 0.252 302.3), oklch(0.627 0.233 303.9));
+  --shadow-glow: 0 0 60px -10px oklch(0.558 0.252 302.3 / 0.35);
+}
+
+.dark {
+  /*
+   * Dark: the light design's counterpart on
+   * the same slate ramp: the page is slate-950, the sidebar one step lighter,
+   * borders and the active pill slate-800, and purple-500 for contrast.
+   */
+  --background: oklch(0.136 0.036 259.2); /* #020817 */
+  --foreground: oklch(0.984 0.003 247.9);
+  --card: oklch(0.136 0.036 259.2);
+  --card-foreground: oklch(0.984 0.003 247.9);
+  --popover: oklch(0.185 0.035 265.3);
+  --popover-foreground: oklch(0.984 0.003 247.9);
+  --primary: oklch(0.627 0.233 303.9); /* purple-500 */
+  --primary-foreground: oklch(1 0 0);
+  --primary-glow: oklch(0.72 0.18 304);
+  --secondary: oklch(0.279 0.037 260); /* slate-800 */
+  --secondary-foreground: oklch(0.984 0.003 247.9);
+  --muted: oklch(0.279 0.037 260);
+  --muted-foreground: oklch(0.711 0.035 256.8); /* slate-400 */
+  --accent: oklch(0.279 0.037 260);
+  --accent-foreground: oklch(0.984 0.003 247.9);
+  --destructive: oklch(0.637 0.208 25.3);
+  --destructive-foreground: oklch(0.984 0.003 247.9);
+  --success: oklch(0.723 0.192 149.6);
+  --warning: oklch(0.769 0.165 70.1);
+  --border: oklch(0.279 0.037 260); /* slate-800 */
+  /* slate-700: outline controls need an edge you can see on the slate-950 page. */
+  --input: oklch(0.372 0.039 257.3);
+  --field: oklch(0.372 0.039 257.3); /* slate-700 */
+  --ring: oklch(0.869 0.02 252.9);
+  --chart-1: oklch(0.627 0.233 303.9);
+  --chart-2: oklch(0.723 0.192 149.6);
+  --chart-3: oklch(0.769 0.165 70.1);
+  --chart-4: oklch(0.637 0.208 25.3);
+  --chart-5: oklch(0.62 0.19 260);
+  --dm-series-1: oklch(0.627 0.233 303.9);
+  --dm-series-2: oklch(0.65 0.15 72);
+  --dm-series-3: oklch(0.58 0.14 220);
+  --sidebar: oklch(0.185 0.035 265.3); /* #0b1222, one step above the page */
+  --sidebar-foreground: oklch(0.711 0.035 256.8); /* slate-400 */
+  --sidebar-primary: oklch(0.627 0.233 303.9);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.279 0.037 260); /* slate-800 */
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.9);
+  --sidebar-border: oklch(0.279 0.037 260);
+  --sidebar-ring: oklch(0.62 0.19 260);
+  --gradient-hero: radial-gradient(
+    ellipse at top,
+    oklch(0.627 0.233 303.9 / 0.18),
+    transparent 60%
+  );
+  --gradient-primary: linear-gradient(135deg, oklch(0.558 0.252 302.3), oklch(0.627 0.233 303.9));
+  --shadow-glow: 0 0 60px -10px oklch(0.627 0.233 303.9 / 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+}

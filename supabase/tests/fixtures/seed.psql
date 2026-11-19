@@ -1,0 +1,71 @@
+-- Shared fixtures for the database tests. Each test file runs in its own
+-- transaction and rolls back, so these objects never outlive a test.
+-- Included by each *.test.sql with \ir.
+
+create schema if not exists test_fixtures;
+
+-- One row in every tracking table for a workspace owned by p_user.
+-- Returns the workspace id.
+create or replace function test_fixtures.seed_workspace(p_user uuid, p_tag text)
+returns uuid
+language plpgsql
+as $$
+declare
+  ws uuid;
+  cr uuid;
+  acc uuid;
+  vid uuid;
+  snap bigint;
+  col uuid;
+  grp uuid;
+  per uuid;
+begin
+  insert into public.workspaces (name, created_by) values ('ws ' || p_tag, p_user) returning id into ws;
+  insert into public.workspace_members (workspace_id, user_id, role) values (ws, p_user, 'owner')
+    on conflict do nothing; -- workspaces_add_owner_member may have added the creator already
+
+  insert into tracking.creator_groups (workspace_id, name) values (ws, 'group ' || p_tag) returning id into grp;
+  insert into tracking.creators (workspace_id, name, group_id) values (ws, 'creator ' || p_tag, grp) returning id into cr;
+  insert into tracking.creator_accounts (workspace_id, creator_id, platform, handle)
+    values (ws, cr, 'tiktok', 'handle_' || p_tag) returning id into acc;
+  insert into tracking.account_snapshots (workspace_id, account_id, captured_at, source, followers)
+    values (ws, acc, '2026-10-01T00:00Z', 'public', 100);
+  insert into tracking.videos (workspace_id, account_id, platform, external_id, url, uploaded_at)
+    values (ws, acc, 'tiktok', 'vid_' || p_tag, 'https://example.com/' || p_tag, '2026-09-01T00:00Z')
+    returning id into vid;
+  insert into tracking.video_snapshots (workspace_id, video_id, captured_at, source, views)
+    values (ws, vid, '2026-10-01T00:00Z', 'public', 1000) returning id into snap;
+  insert into tracking.video_daily (workspace_id, video_id, day, snapshot_id, captured_at, views, views_gained)
+    values (ws, vid, '2026-10-01', snap, '2026-10-01T00:00Z', 1000, 1000);
+  insert into tracking.collections (workspace_id, name) values (ws, 'col ' || p_tag) returning id into col;
+  insert into tracking.collection_items (workspace_id, collection_id, video_id) values (ws, col, vid);
+  insert into tracking.collection_accounts (workspace_id, collection_id, account_id) values (ws, col, acc);
+  insert into tracking.payout_periods (workspace_id, starts_on, ends_on)
+    values (ws, '2026-10-01', '2026-10-31') returning id into per;
+  insert into tracking.payout_lines (workspace_id, period_id, creator_id, video_id, kind, amount_cents)
+    values (ws, per, cr, vid, 'base', 50000);
+  insert into tracking.sync_runs (workspace_id, job) values (ws, 'collect');
+  insert into tracking.org_views_series (workspace_id, day, granularity, views_gained, likes_gained,
+    comments_gained, shares_gained, saves_gained, posts, cum_views)
+    values (ws, '2026-10-01', 'daily', 1000, 10, 1, 1, 1, 1, 1000);
+  insert into tracking.snapshot_exclusions (snapshot_id, workspace_id, reason)
+    values (snap, ws, 'seed ' || p_tag);
+
+  return ws;
+end
+$$;
+
+-- Acts as an authenticated user for the rest of the transaction.
+create or replace function test_fixtures.login(p_user uuid)
+returns void
+language plpgsql
+as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);
+  perform set_config('request.jwt.claim.sub', p_user::text, true);
+  execute 'set local role authenticated';
+end
+$$;
+
+grant usage on schema test_fixtures to authenticated, anon, service_role;
+grant execute on all functions in schema test_fixtures to authenticated, anon, service_role;

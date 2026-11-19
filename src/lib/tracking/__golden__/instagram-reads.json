@@ -1,0 +1,4229 @@
+{
+  "window run over two accounts": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-window"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": "a-n1"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 100,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 100,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            },
+            {
+              "externalId": "A2",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A2",
+              "uploadedAt": "2026-10-08T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 200,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 200,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            },
+            {
+              "externalId": "A3",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A3",
+              "uploadedAt": "2026-09-24T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 300,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 300,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "trackedVideos",
+        "args": []
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 100,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 100,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            },
+            {
+              "videoId": "vid-A2",
+              "video": {
+                "externalId": "A2",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A2",
+                "uploadedAt": "2026-10-08T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 200,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 200,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            },
+            {
+              "videoId": "vid-A3",
+              "video": {
+                "externalId": "A3",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A3",
+                "uploadedAt": "2026-09-24T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 300,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 300,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1",
+            "vid-A2",
+            "vid-A3"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 3 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 3,
+            "snapshotsWritten": 3,
+            "errors": [],
+            "creditsUsed": 3
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "bravo"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-b",
+            "handle": "bravo",
+            "externalId": null
+          },
+          {
+            "userId": "ig-bravo",
+            "handle": "bravo",
+            "name": "bravo name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "bravo",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-b",
+          [
+            {
+              "externalId": "B1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/B1",
+              "uploadedAt": "2026-10-26T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 50,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 50,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-B1",
+              "video": {
+                "externalId": "B1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/B1",
+                "uploadedAt": "2026-10-26T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": null,
+                "likes": null,
+                "comments": null,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 50,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-B1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @bravo: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 2,
+            "videosSeen": 4,
+            "snapshotsWritten": 4,
+            "errors": [],
+            "creditsUsed": 5
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "ok",
+          {
+            "accountsSeen": 2,
+            "videosSeen": 4,
+            "snapshotsWritten": 4,
+            "errors": [],
+            "creditsUsed": 5
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-window",
+      "status": "ok",
+      "counts": {
+        "accountsSeen": 2,
+        "videosSeen": 4,
+        "snapshotsWritten": 4,
+        "errors": [],
+        "creditsUsed": 5
+      }
+    }
+  },
+  "full run over two accounts": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-full"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": "a-n1"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 100,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 100,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            },
+            {
+              "externalId": "AOld",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/AOld",
+              "uploadedAt": "2026-01-01T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 9,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 9,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "trackedVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/TOld"
+        },
+        "threw": "Error: /v1/instagram/post HTTP 404: no route"
+      },
+      {
+        "log": "unlisted reel TOld: /v1/instagram/post HTTP 404: no route"
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 100,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 100,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            },
+            {
+              "videoId": "vid-AOld",
+              "video": {
+                "externalId": "AOld",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/AOld",
+                "uploadedAt": "2026-01-01T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 9,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 9,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1",
+            "vid-AOld"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 2 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [],
+            "creditsUsed": 3
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "bravo"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-b",
+            "handle": "bravo",
+            "externalId": null
+          },
+          {
+            "userId": "ig-bravo",
+            "handle": "bravo",
+            "name": "bravo name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "bravo",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-b",
+          [
+            {
+              "externalId": "B1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/B1",
+              "uploadedAt": "2026-10-26T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 50,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 50,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            },
+            {
+              "externalId": "B2",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/B2",
+              "uploadedAt": "2026-09-08T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 70,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 70,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-B1",
+              "video": {
+                "externalId": "B1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/B1",
+                "uploadedAt": "2026-10-26T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": null,
+                "likes": null,
+                "comments": null,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 50,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            },
+            {
+              "videoId": "vid-B2",
+              "video": {
+                "externalId": "B2",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/B2",
+                "uploadedAt": "2026-09-08T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": null,
+                "likes": null,
+                "comments": null,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 70,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-B1",
+            "vid-B2"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @bravo: 2 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 2,
+            "videosSeen": 4,
+            "snapshotsWritten": 4,
+            "errors": [],
+            "creditsUsed": 5
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "ok",
+          {
+            "accountsSeen": 2,
+            "videosSeen": 4,
+            "snapshotsWritten": 4,
+            "errors": [],
+            "creditsUsed": 5
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-full",
+      "status": "ok",
+      "counts": {
+        "accountsSeen": 2,
+        "videosSeen": 4,
+        "snapshotsWritten": 4,
+        "errors": [],
+        "creditsUsed": 5
+      }
+    }
+  },
+  "catch-up of one account (onlyHandles)": {
+    "events": [
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-catchup"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "bravo",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-b",
+          [
+            {
+              "externalId": "B1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/B1",
+              "uploadedAt": "2026-10-26T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 50,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 50,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-B1",
+              "video": {
+                "externalId": "B1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/B1",
+                "uploadedAt": "2026-10-26T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 50,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 50,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-B1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @bravo: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [],
+            "creditsUsed": 1
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "ok",
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [],
+            "creditsUsed": 1
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-catchup",
+      "status": "ok",
+      "counts": {
+        "accountsSeen": 1,
+        "videosSeen": 1,
+        "snapshotsWritten": 1,
+        "errors": [],
+        "creditsUsed": 1
+      }
+    }
+  },
+  "a listing that fails, then resumes after the other accounts": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-window"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": "a-n1"
+        },
+        "threw": "Error: /v2/instagram/user/posts HTTP 503: did not return complete post dates"
+      },
+      {
+        "sleep": 5
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": "a-n1"
+        },
+        "threw": "Error: /v2/instagram/user/posts HTTP 503: did not return complete post dates"
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 100,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 100,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 100,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 100,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [
+              "@alpha listing: stopped after 1 pages, 1 reels kept: /v2/instagram/user/posts HTTP 503: did not return complete post dates"
+            ],
+            "creditsUsed": 4
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "bravo"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-b",
+            "handle": "bravo",
+            "externalId": null
+          },
+          {
+            "userId": "ig-bravo",
+            "handle": "bravo",
+            "name": "bravo name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "bravo",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-b",
+          [
+            {
+              "externalId": "B1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/B1",
+              "uploadedAt": "2026-10-26T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 50,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 50,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "trackedVideos",
+        "args": []
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-B1",
+              "video": {
+                "externalId": "B1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/B1",
+                "uploadedAt": "2026-10-26T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 50,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 50,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-B1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @bravo: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 2,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [
+              "@alpha listing: stopped after 1 pages, 1 reels kept: /v2/instagram/user/posts HTTP 503: did not return complete post dates"
+            ],
+            "creditsUsed": 6
+          }
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": "a-n1"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A2",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A2",
+              "uploadedAt": "2026-10-23T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 200,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 200,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A2",
+              "video": {
+                "externalId": "A2",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A2",
+                "uploadedAt": "2026-10-23T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 200,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 200,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A2"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha (resumed): 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 2,
+            "videosSeen": 3,
+            "snapshotsWritten": 3,
+            "errors": [
+              "@alpha listing recovered later in the run (stopped after 1 pages, 1 reels kept: /v2/instagram/user/posts HTTP 503: did not return complete post dates)"
+            ],
+            "creditsUsed": 7
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "partial",
+          {
+            "accountsSeen": 2,
+            "videosSeen": 3,
+            "snapshotsWritten": 3,
+            "errors": [
+              "@alpha listing recovered later in the run (stopped after 1 pages, 1 reels kept: /v2/instagram/user/posts HTTP 503: did not return complete post dates)"
+            ],
+            "creditsUsed": 7
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-window",
+      "status": "partial",
+      "counts": {
+        "accountsSeen": 2,
+        "videosSeen": 3,
+        "snapshotsWritten": 3,
+        "errors": [
+          "@alpha listing recovered later in the run (stopped after 1 pages, 1 reels kept: /v2/instagram/user/posts HTTP 503: did not return complete post dates)"
+        ],
+        "creditsUsed": 7
+      }
+    }
+  },
+  "a listing that fails at its first page, and fails again on resume": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-window"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        },
+        "threw": "Error: /v2/instagram/user/posts HTTP 500: upstream"
+      },
+      {
+        "sleep": 5
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        },
+        "threw": "Error: /v2/instagram/user/posts HTTP 500: upstream"
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "log": "instagram @alpha: 0 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 0,
+            "videosSeen": 0,
+            "snapshotsWritten": 0,
+            "errors": [
+              "@alpha listing: /v2/instagram/user/posts HTTP 500: upstream"
+            ],
+            "creditsUsed": 3
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "bravo"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-b",
+            "handle": "bravo",
+            "externalId": null
+          },
+          {
+            "userId": "ig-bravo",
+            "handle": "bravo",
+            "name": "bravo name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "bravo",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-b",
+          [
+            {
+              "externalId": "B1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/B1",
+              "uploadedAt": "2026-10-26T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 50,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 50,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "trackedVideos",
+        "args": []
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-B1",
+              "video": {
+                "externalId": "B1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/B1",
+                "uploadedAt": "2026-10-26T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 50,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 50,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-B1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @bravo: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [
+              "@alpha listing: /v2/instagram/user/posts HTTP 500: upstream"
+            ],
+            "creditsUsed": 5
+          }
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        },
+        "threw": "Error: /v2/instagram/user/posts HTTP 500: upstream"
+      },
+      {
+        "sleep": 5
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        },
+        "threw": "Error: /v2/instagram/user/posts HTTP 500: upstream"
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "log": "instagram @alpha (resumed): 0 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [
+              "@alpha listing: /v2/instagram/user/posts HTTP 500: upstream",
+              "@alpha listing retry: /v2/instagram/user/posts HTTP 500: upstream"
+            ],
+            "creditsUsed": 7
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "partial",
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [
+              "@alpha listing: /v2/instagram/user/posts HTTP 500: upstream",
+              "@alpha listing retry: /v2/instagram/user/posts HTTP 500: upstream"
+            ],
+            "creditsUsed": 7
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-window",
+      "status": "partial",
+      "counts": {
+        "accountsSeen": 1,
+        "videosSeen": 1,
+        "snapshotsWritten": 1,
+        "errors": [
+          "@alpha listing: /v2/instagram/user/posts HTTP 500: upstream",
+          "@alpha listing retry: /v2/instagram/user/posts HTTP 500: upstream"
+        ],
+        "creditsUsed": 7
+      }
+    }
+  },
+  "listed reels with no play count are re-read": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-window"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/A1"
+        }
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/A2"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 111,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 111,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            },
+            {
+              "externalId": "A2",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A2",
+              "uploadedAt": "2026-10-26T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": null,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": null,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            },
+            {
+              "externalId": "A3",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A3",
+              "uploadedAt": "2026-10-25T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 30,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 30,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": 111,
+                "likes": 1000,
+                "comments": 80,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 111,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            },
+            {
+              "videoId": "vid-A3",
+              "video": {
+                "externalId": "A3",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A3",
+                "uploadedAt": "2026-10-25T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 30,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 30,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1",
+            "vid-A3"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 2 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [
+              "reel A2: no play count"
+            ],
+            "creditsUsed": 4
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "partial",
+          {
+            "accountsSeen": 1,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [
+              "reel A2: no play count"
+            ],
+            "creditsUsed": 4
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-window",
+      "status": "partial",
+      "counts": {
+        "accountsSeen": 1,
+        "videosSeen": 2,
+        "snapshotsWritten": 2,
+        "errors": [
+          "reel A2: no play count"
+        ],
+        "creditsUsed": 4
+      }
+    }
+  },
+  "unlisted tracked reels: one answers, one 404s, one is restricted": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-window"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 100,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 100,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "trackedVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/TOk"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          null,
+          [
+            {
+              "externalId": "TOk",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/TOk",
+              "uploadedAt": "2026-10-25T12:00:00.000Z",
+              "caption": "caption",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 42,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 42,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/T404"
+        },
+        "threw": "Error: /v1/instagram/post HTTP 404: T404"
+      },
+      {
+        "store": "noteNotFound",
+        "args": [
+          "t-404"
+        ]
+      },
+      {
+        "log": "unlisted reel T404: /v1/instagram/post HTTP 404: T404"
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/TRes"
+        },
+        "threw": "Error: /v1/instagram/post HTTP 403: this video is age restricted"
+      },
+      {
+        "store": "noteRestricted",
+        "args": [
+          "t-res",
+          "age restricted",
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "log": "unlisted reel TRes: /v1/instagram/post HTTP 403: this video is age restricted (age restricted, recorded on the video)"
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 100,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 100,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            },
+            {
+              "videoId": "t-ok",
+              "video": {
+                "externalId": "TOk",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/TOk",
+                "uploadedAt": "2026-10-25T12:00:00.000Z",
+                "caption": "caption",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": 42,
+                "likes": 1000,
+                "comments": 80,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 42,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1",
+            "t-ok"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 2 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [],
+            "creditsUsed": 5
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "ok",
+          {
+            "accountsSeen": 1,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [],
+            "creditsUsed": 5
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-window",
+      "status": "ok",
+      "counts": {
+        "accountsSeen": 1,
+        "videosSeen": 2,
+        "snapshotsWritten": 2,
+        "errors": [],
+        "creditsUsed": 5
+      }
+    }
+  },
+  "singles of an account owner, of a paused account's owner and of no account": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-window"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 100,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 100,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/SA"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          null,
+          [
+            {
+              "externalId": "SA",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/SA",
+              "uploadedAt": "2026-10-25T12:00:00.000Z",
+              "caption": "caption",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 5,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 5,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            }
+          ]
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 100,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 100,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            },
+            {
+              "videoId": "s-a",
+              "video": {
+                "externalId": "SA",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/SA",
+                "uploadedAt": "2026-10-25T12:00:00.000Z",
+                "caption": "caption",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": 5,
+                "likes": 1000,
+                "comments": 80,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 5,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1",
+            "s-a"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 2 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [],
+            "creditsUsed": 3
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/SP"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          null,
+          [
+            {
+              "externalId": "SP",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/SP",
+              "uploadedAt": "2026-10-24T12:00:00.000Z",
+              "caption": "caption",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 6,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 6,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            }
+          ]
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "s-p",
+              "video": {
+                "externalId": "SP",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/SP",
+                "uploadedAt": "2026-10-24T12:00:00.000Z",
+                "caption": "caption",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": null,
+                "likes": null,
+                "comments": null,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 6,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "s-p"
+          ]
+        ]
+      },
+      {
+        "log": "instagram singles of paused: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 3,
+            "snapshotsWritten": 3,
+            "errors": [
+              "reel bad/code: not a reel code"
+            ],
+            "creditsUsed": 4
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/SN"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          null,
+          [
+            {
+              "externalId": "SN",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/SN",
+              "uploadedAt": "2026-10-23T12:00:00.000Z",
+              "caption": "caption",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 7,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 7,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/SMiss"
+        },
+        "threw": "Error: /v1/instagram/post HTTP 404: SMiss"
+      },
+      {
+        "store": "noteNotFound",
+        "args": [
+          "s-missing"
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "s-n",
+              "video": {
+                "externalId": "SN",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/SN",
+                "uploadedAt": "2026-10-23T12:00:00.000Z",
+                "caption": "caption",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": null,
+                "likes": null,
+                "comments": null,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 7,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "s-n"
+          ]
+        ]
+      },
+      {
+        "log": "instagram singles of no account: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 4,
+            "snapshotsWritten": 4,
+            "errors": [
+              "reel bad/code: not a reel code",
+              "reel SMiss: /v1/instagram/post HTTP 404: SMiss"
+            ],
+            "creditsUsed": 6
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "partial",
+          {
+            "accountsSeen": 1,
+            "videosSeen": 4,
+            "snapshotsWritten": 4,
+            "errors": [
+              "reel bad/code: not a reel code",
+              "reel SMiss: /v1/instagram/post HTTP 404: SMiss"
+            ],
+            "creditsUsed": 6
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-window",
+      "status": "partial",
+      "counts": {
+        "accountsSeen": 1,
+        "videosSeen": 4,
+        "snapshotsWritten": 4,
+        "errors": [
+          "reel bad/code: not a reel code",
+          "reel SMiss: /v1/instagram/post HTTP 404: SMiss"
+        ],
+        "creditsUsed": 6
+      }
+    }
+  },
+  "cross-post search due (never checked) and not due (checked last week)": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-window"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha display",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 100,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 100,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/facebook/adLibrary/search/companies",
+        "params": {
+          "query": "alpha"
+        }
+      },
+      {
+        "sc": "/v1/facebook/adLibrary/search/companies",
+        "params": {
+          "query": "alpha display"
+        }
+      },
+      {
+        "sc": "/v1/facebook/profile",
+        "params": {
+          "url": "https://www.facebook.com/profile.php?id=1044900000000001"
+        }
+      },
+      {
+        "store": "setCrosspostProfile",
+        "args": [
+          "acc-a",
+          {
+            "id": "61500000000001",
+            "url": "https://www.facebook.com/profile.php?id=61500000000001"
+          },
+          "2026-10-28T12:00:00.000Z",
+          "combined"
+        ]
+      },
+      {
+        "log": "@alpha: cross-posts to Facebook 61500000000001"
+      },
+      {
+        "store": "crosspostState",
+        "args": [
+          [
+            "vid-A1"
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/facebook/profile/reels",
+        "params": {
+          "url": "https://www.facebook.com/profile.php?id=61500000000001"
+        }
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": null,
+                "likes": null,
+                "comments": null,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 100,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [],
+            "creditsUsed": 6
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "bravo"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-b",
+            "handle": "bravo",
+            "externalId": null
+          },
+          {
+            "userId": "ig-bravo",
+            "handle": "bravo",
+            "name": "bravo display",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "bravo",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-b",
+          [
+            {
+              "externalId": "B1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/B1",
+              "uploadedAt": "2026-10-26T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 50,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 50,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-B1",
+              "video": {
+                "externalId": "B1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/B1",
+                "uploadedAt": "2026-10-26T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": null,
+                "likes": null,
+                "comments": null,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 50,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-B1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @bravo: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 2,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [],
+            "creditsUsed": 8
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "ok",
+          {
+            "accountsSeen": 2,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [],
+            "creditsUsed": 8
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-window",
+      "status": "ok",
+      "counts": {
+        "accountsSeen": 2,
+        "videosSeen": 2,
+        "snapshotsWritten": 2,
+        "errors": [],
+        "creditsUsed": 8
+      }
+    }
+  },
+  "cross-post search due on a run without profiles reads the name, recheck elapsed": {
+    "events": [
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-young"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 100,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 100,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/facebook/adLibrary/search/companies",
+        "params": {
+          "query": "alpha"
+        }
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "sc": "/v1/facebook/adLibrary/search/companies",
+        "params": {
+          "query": "alpha display"
+        }
+      },
+      {
+        "store": "setCrosspostProfile",
+        "args": [
+          "acc-a",
+          null,
+          "2026-10-28T12:00:00.000Z",
+          "instagram_only"
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 100,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 100,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [],
+            "creditsUsed": 4
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "ok",
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [],
+            "creditsUsed": 4
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-young",
+      "status": "ok",
+      "counts": {
+        "accountsSeen": 1,
+        "videosSeen": 1,
+        "snapshotsWritten": 1,
+        "errors": [],
+        "creditsUsed": 4
+      }
+    }
+  },
+  "no search for a known profile, a Graph-verified account or an empty listing; due at 30 days": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-window"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha display",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 100,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 100,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "crosspostState",
+        "args": [
+          [
+            "vid-A1"
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/facebook/profile/reels",
+        "params": {
+          "url": "https://www.facebook.com/profile.php?id=fb-a"
+        }
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": null,
+                "likes": null,
+                "comments": null,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 100,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [],
+            "creditsUsed": 3
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "bravo"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-b",
+            "handle": "bravo",
+            "externalId": null
+          },
+          {
+            "userId": "ig-bravo",
+            "handle": "bravo",
+            "name": "bravo display",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "bravo",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-b",
+          [
+            {
+              "externalId": "B1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/B1",
+              "uploadedAt": "2026-10-26T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 50,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 50,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-B1",
+              "video": {
+                "externalId": "B1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/B1",
+                "uploadedAt": "2026-10-26T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": null,
+                "likes": null,
+                "comments": null,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 50,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-B1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @bravo: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 2,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [],
+            "creditsUsed": 5
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "charlie"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-c",
+            "handle": "charlie",
+            "externalId": null
+          },
+          {
+            "userId": "ig-charlie",
+            "handle": "charlie",
+            "name": "charlie display",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "charlie",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "log": "instagram @charlie: 0 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 3,
+            "videosSeen": 2,
+            "snapshotsWritten": 2,
+            "errors": [],
+            "creditsUsed": 7
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "delta"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-d",
+            "handle": "delta",
+            "externalId": null
+          },
+          {
+            "userId": "ig-delta",
+            "handle": "delta",
+            "name": "delta display",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "delta",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-d",
+          [
+            {
+              "externalId": "D1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/D1",
+              "uploadedAt": "2026-10-25T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 70,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 70,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/facebook/adLibrary/search/companies",
+        "params": {
+          "query": "delta"
+        }
+      },
+      {
+        "sc": "/v1/facebook/adLibrary/search/companies",
+        "params": {
+          "query": "delta display"
+        }
+      },
+      {
+        "store": "setCrosspostProfile",
+        "args": [
+          "acc-d",
+          null,
+          "2026-10-28T12:00:00.000Z",
+          "instagram_only"
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-D1",
+              "video": {
+                "externalId": "D1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/D1",
+                "uploadedAt": "2026-10-25T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 70,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 70,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-D1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @delta: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 4,
+            "videosSeen": 3,
+            "snapshotsWritten": 3,
+            "errors": [],
+            "creditsUsed": 11
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "ok",
+          {
+            "accountsSeen": 4,
+            "videosSeen": 3,
+            "snapshotsWritten": 3,
+            "errors": [],
+            "creditsUsed": 11
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-window",
+      "status": "ok",
+      "counts": {
+        "accountsSeen": 4,
+        "videosSeen": 3,
+        "snapshotsWritten": 3,
+        "errors": [],
+        "creditsUsed": 11
+      }
+    }
+  },
+  "one owner: listing, unlisted reel, its single, then a due cross-post search": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-window"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha display",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/A2"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 100,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 100,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            },
+            {
+              "externalId": "A2",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A2",
+              "uploadedAt": "2026-10-26T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 22,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 22,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            }
+          ]
+        ]
+      },
+      {
+        "store": "trackedVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/TU"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          null,
+          [
+            {
+              "externalId": "TU",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/TU",
+              "uploadedAt": "2026-10-25T12:00:00.000Z",
+              "caption": "caption",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 33,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 33,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/TBoth"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          null,
+          [
+            {
+              "externalId": "TBoth",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/TBoth",
+              "uploadedAt": "2026-10-24T12:00:00.000Z",
+              "caption": "caption",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 44,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 44,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/SB"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          null,
+          [
+            {
+              "externalId": "SB",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/SB",
+              "uploadedAt": "2026-10-22T12:00:00.000Z",
+              "caption": "caption",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 66,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 66,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/SA"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          null,
+          [
+            {
+              "externalId": "SA",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/SA",
+              "uploadedAt": "2026-10-23T12:00:00.000Z",
+              "caption": "caption",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 55,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 55,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/facebook/adLibrary/search/companies",
+        "params": {
+          "query": "alpha"
+        }
+      },
+      {
+        "sc": "/v1/facebook/adLibrary/search/companies",
+        "params": {
+          "query": "alpha display"
+        }
+      },
+      {
+        "store": "setCrosspostProfile",
+        "args": [
+          "acc-a",
+          null,
+          "2026-10-28T12:00:00.000Z",
+          "instagram_only"
+        ]
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 100,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 100,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            },
+            {
+              "videoId": "vid-A2",
+              "video": {
+                "externalId": "A2",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A2",
+                "uploadedAt": "2026-10-26T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": 22,
+                "likes": 1000,
+                "comments": 80,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 22,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            },
+            {
+              "videoId": "t-u",
+              "video": {
+                "externalId": "TU",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/TU",
+                "uploadedAt": "2026-10-25T12:00:00.000Z",
+                "caption": "caption",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": 33,
+                "likes": 1000,
+                "comments": 80,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 33,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            },
+            {
+              "videoId": "t-both",
+              "video": {
+                "externalId": "TBoth",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/TBoth",
+                "uploadedAt": "2026-10-24T12:00:00.000Z",
+                "caption": "caption",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": 44,
+                "likes": 1000,
+                "comments": 80,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 44,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            },
+            {
+              "videoId": "s-b",
+              "video": {
+                "externalId": "SB",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/SB",
+                "uploadedAt": "2026-10-22T12:00:00.000Z",
+                "caption": "caption",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": 66,
+                "likes": 1000,
+                "comments": 80,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 66,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            },
+            {
+              "videoId": "s-a",
+              "video": {
+                "externalId": "SA",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/SA",
+                "uploadedAt": "2026-10-23T12:00:00.000Z",
+                "caption": "caption",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": 55,
+                "likes": 1000,
+                "comments": 80,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 55,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1",
+            "vid-A2",
+            "t-u",
+            "t-both",
+            "s-b",
+            "s-a"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 6 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 6,
+            "snapshotsWritten": 6,
+            "errors": [],
+            "creditsUsed": 9
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "ok",
+          {
+            "accountsSeen": 1,
+            "videosSeen": 6,
+            "snapshotsWritten": 6,
+            "errors": [],
+            "creditsUsed": 9
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-window",
+      "status": "ok",
+      "counts": {
+        "accountsSeen": 1,
+        "videosSeen": 6,
+        "snapshotsWritten": 6,
+        "errors": [],
+        "creditsUsed": 9
+      }
+    }
+  },
+  "the credit cap reached mid-owner": {
+    "events": [
+      {
+        "store": "lastFullSweepAt",
+        "args": []
+      },
+      {
+        "store": "startRun",
+        "args": [
+          "instagram-window"
+        ]
+      },
+      {
+        "store": "trackedAccounts",
+        "args": []
+      },
+      {
+        "store": "crosspostAccounts",
+        "args": []
+      },
+      {
+        "store": "singleVideos",
+        "args": []
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "bravo"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-b",
+            "handle": "bravo",
+            "externalId": null
+          },
+          {
+            "userId": "ig-bravo",
+            "handle": "bravo",
+            "name": "bravo name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "bravo",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-b",
+          [
+            {
+              "externalId": "B1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/B1",
+              "uploadedAt": "2026-10-26T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 50,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 50,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "store": "trackedVideos",
+        "args": []
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-B1",
+              "video": {
+                "externalId": "B1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/B1",
+                "uploadedAt": "2026-10-26T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 50,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 50,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-B1"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @bravo: 1 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 1,
+            "videosSeen": 1,
+            "snapshotsWritten": 1,
+            "errors": [],
+            "creditsUsed": 2
+          }
+        ]
+      },
+      {
+        "sc": "/v1/instagram/profile",
+        "params": {
+          "handle": "alpha"
+        }
+      },
+      {
+        "store": "saveProfile",
+        "args": [
+          {
+            "id": "acc-a",
+            "handle": "alpha",
+            "externalId": null
+          },
+          {
+            "userId": "ig-alpha",
+            "handle": "alpha",
+            "name": "alpha name",
+            "followers": 28000,
+            "following": 49,
+            "likesTotal": null,
+            "videoCount": 600
+          },
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "sc": "/v2/instagram/user/posts",
+        "params": {
+          "handle": "alpha",
+          "next_max_id": null
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          "acc-a",
+          [
+            {
+              "externalId": "A1",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/A1",
+              "uploadedAt": "2026-10-27T12:00:00.000Z",
+              "caption": "Sample reel one: a short story in three parts",
+              "durationSeconds": 94.314667,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+              "sound": "Original audio",
+              "views": 100,
+              "likes": 2800,
+              "comments": 2100,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 100,
+              "likesIgOnly": 2800,
+              "commentsIgOnly": 2100
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/TA"
+        }
+      },
+      {
+        "store": "saveVideos",
+        "args": [
+          null,
+          [
+            {
+              "externalId": "TA",
+              "handle": "charlie_creator",
+              "url": "https://www.instagram.com/reel/TA",
+              "uploadedAt": "2026-10-25T12:00:00.000Z",
+              "caption": "caption",
+              "durationSeconds": 146.47,
+              "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+              "sound": null,
+              "views": 10,
+              "likes": 1000,
+              "comments": 80,
+              "shares": null,
+              "saves": null,
+              "viewsIgOnly": 10,
+              "likesIgOnly": 1000,
+              "commentsIgOnly": 80
+            }
+          ]
+        ]
+      },
+      {
+        "sc": "/v1/instagram/post",
+        "params": {
+          "url": "https://www.instagram.com/reel/TB"
+        },
+        "threw": "credit cap"
+      },
+      {
+        "store": "saveSnapshots",
+        "args": [
+          [
+            {
+              "videoId": "vid-A1",
+              "video": {
+                "externalId": "A1",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/A1",
+                "uploadedAt": "2026-10-27T12:00:00.000Z",
+                "caption": "Sample reel one: a short story in three parts",
+                "durationSeconds": 94.314667,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-cover.jpg",
+                "sound": "Original audio",
+                "views": 100,
+                "likes": 2800,
+                "comments": 2100,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 100,
+                "likesIgOnly": 2800,
+                "commentsIgOnly": 2100
+              }
+            },
+            {
+              "videoId": "t-a",
+              "video": {
+                "externalId": "TA",
+                "handle": "charlie_creator",
+                "url": "https://www.instagram.com/reel/TA",
+                "uploadedAt": "2026-10-25T12:00:00.000Z",
+                "caption": "caption",
+                "durationSeconds": 146.47,
+                "thumbnailUrl": "https://scontent.cdninstagram.com/ig-post.jpg",
+                "sound": null,
+                "views": 10,
+                "likes": 1000,
+                "comments": 80,
+                "shares": null,
+                "saves": null,
+                "viewsIgOnly": 10,
+                "likesIgOnly": 1000,
+                "commentsIgOnly": 80
+              }
+            }
+          ],
+          "2026-10-28T12:00:00.000Z"
+        ]
+      },
+      {
+        "store": "clearRestricted",
+        "args": [
+          [
+            "vid-A1",
+            "t-a"
+          ]
+        ]
+      },
+      {
+        "log": "instagram @alpha: 2 reels"
+      },
+      {
+        "store": "heartbeat",
+        "args": [
+          1,
+          {
+            "accountsSeen": 2,
+            "videosSeen": 3,
+            "snapshotsWritten": 3,
+            "errors": [],
+            "creditsUsed": 5
+          }
+        ]
+      },
+      {
+        "store": "finishRun",
+        "args": [
+          1,
+          "partial",
+          {
+            "accountsSeen": 2,
+            "videosSeen": 3,
+            "snapshotsWritten": 3,
+            "errors": [
+              "run: credit cap reached"
+            ],
+            "creditsUsed": 5
+          }
+        ]
+      }
+    ],
+    "result": {
+      "runId": 1,
+      "job": "instagram-window",
+      "status": "partial",
+      "counts": {
+        "accountsSeen": 2,
+        "videosSeen": 3,
+        "snapshotsWritten": 3,
+        "errors": [
+          "run: credit cap reached"
+        ],
+        "creditsUsed": 5
+      }
+    }
+  }
+}

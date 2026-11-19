@@ -1,0 +1,2 @@
+# The ledger golden file is exact bytes (CRLF inside a quoted cell): never normalise it.
+src/lib/tracking/payouts/__golden__/** -text
