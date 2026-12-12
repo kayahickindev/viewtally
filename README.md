@@ -40,33 +40,29 @@ Viewtally follows short-form video on TikTok, Instagram and Facebook. You add ac
   </tr>
 </table>
 
-It runs on infrastructure you own: a Supabase project for the database and sign-in, a web host for the app (Vercel or any Node host), and a scheduler for the collector (a cron line on any machine, or the GitHub Actions workflow in this repository).
+Host the app on Vercel or Node, store data in Supabase and schedule the collector with cron or GitHub Actions.
 
-> **Status: early.** This was built for one team's own use and has not had many outside users yet. Expect rough edges, and please open an issue when you find one.
+> **Early release.** Built for one team and lightly tested outside it. Please report rough edges in Issues.
 
 ## Quick start
 
-You need [Bun](https://bun.sh) 1.3 or newer, the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started), and an empty [Supabase project](https://supabase.com/dashboard/new). The free plan is enough. Then, from this folder:
+Use [Bun](https://bun.sh) 1.3+, the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started) and an empty [Supabase project](https://supabase.com/dashboard/new). For local sample data, skip hosted setup and [start the demo](#try-it-with-demo-data). For setup without a personal access token, follow [manual setup](#manual-setup).
 
 ```sh
 bun install
+bun run setup --dry-run  # offline preview
 bun run setup
 ```
 
-The setup asks for a Supabase [personal access token](https://supabase.com/dashboard/account/tokens), lets you pick the project, and then:
+Choose the project with a [personal access token](https://supabase.com/dashboard/account/tokens). Enter the database password at the hidden prompt or press Enter for a temporary CLI role. Setup applies the migration, exposes `tracking`, disables public sign-ups, sets sign-in URLs and creates the user and workspace. It writes keys, `CRON_SECRET`, `TRACKING_WARM_SECRET`, `PLATFORM_OPERATOR_USER_IDS` and `WORKSPACE_ID` to `.env` without printing secrets. Reruns keep existing values unless you use `--force`.
 
-- applies the database migration,
-- exposes the `tracking` schema, turns off public sign-ups, and sets the sign-in URLs,
-- writes `.env` with the project's URL and keys, plus generated `CRON_SECRET` and `TRACKING_WARM_SECRET`,
-- creates your user and first workspace and writes `PLATFORM_OPERATOR_USER_IDS` and `WORKSPACE_ID`.
-
-It asks for the database password with hidden input; press Enter to skip it and the Supabase CLI signs in with a temporary role instead. It never prints a secret, keeps any value you already set in `.env` (`--force` replaces them), and is safe to run again. `bun run setup --dry-run` shows the plan without contacting anything. Without a terminal, pass everything up front:
+For noninteractive setup, set `PROJECT_REF` to the project reference and supply `SUPABASE_ACCESS_TOKEN` through the environment.
 
 ```sh
-SUPABASE_ACCESS_TOKEN=... bun run setup --yes --project-ref=<ref> --email=you@example.com --workspace="My Workspace"
+bun run setup --yes --project-ref="$PROJECT_REF" --email=you@example.com --workspace="My Workspace"
 ```
 
-Then run `bun run dev`, open http://localhost:8080 and sign in with your email.
+[Start the app](#4-run-the-app-locally) and [add accounts or videos](#5-add-what-you-want-to-track).
 
 ### Try it with demo data
 
@@ -98,23 +94,13 @@ To look around before tracking anything real, run everything locally against fic
 
 ### Collect
 
-TikTok needs no API key. Install the yt-dlp version the collector was tested with, then run it:
-
-```sh
-python3 -m pip install "yt-dlp[default,curl-cffi]==2026.10.26"
-bun scripts/tracking/collect.ts --dry-run
-bun scripts/tracking/collect.ts
-```
-
-For Instagram and Facebook, set `SCRAPECREATORS_API_KEY` in `.env` (a [ScrapeCreators](https://scrapecreators.com) key, paid per request). Then schedule the collector as described under [Schedule the collector](#7-schedule-the-collector).
+[Install the pinned collector and preview costs](#6-install-yt-dlp-and-run-the-collector), then [choose one schedule](#7-schedule-the-collector). TikTok works without a key. Instagram and Facebook require a paid `SCRAPECREATORS_API_KEY`.
 
 ### Deploy
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fkayahickindev%2Fviewtally&project-name=viewtally&repository-name=viewtally&env=VITE_SUPABASE_URL,VITE_SUPABASE_PUBLISHABLE_KEY,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,SUPABASE_SERVICE_ROLE_KEY,PLATFORM_OPERATOR_USER_IDS,CRON_SECRET,TRACKING_WARM_SECRET&envDescription=Run%20bun%20run%20setup%20in%20a%20clone%20of%20this%20repository%20first%2C%20then%20copy%20each%20value%20from%20the%20.env%20file%20it%20wrote.&envLink=https%3A%2F%2Fgithub.com%2Fkayahickindev%2Fviewtally%23deploy)
 
-Run `bun run setup` first, then paste the eight values the button asks for from your `.env`. Once the app is live, run `bun run setup --app-url=https://<your app>` so sign-in links reach it and the collector can warm its cache.
-
-The default build deploys on any Vercel plan, including the free Hobby plan. On a plan that allows per-minute cron jobs, add `TRACKING_WARM_CRON=1` to the project's environment variables and redeploy to turn on the [warm cron](#8-deploy-the-web-app).
+Paste the eight web app values from the `.env` generated by `bun run setup`. Once live, run `bun run setup --app-url=https://your-app.example.com` for sign-in redirects and cache warming. See [hosting options](#8-deploy-the-web-app) for manual deployment and optional cron.
 
 ## How it collects data
 
@@ -149,51 +135,30 @@ To track more accounts, raise the caps and the daily budget together, and keep t
 
 ## How it fits together
 
-- **Web app** (`src/`). A TanStack Start app with React, Tailwind and shadcn/ui components. Pages live in `src/routes/_app/tracking`, and the data API they call lives in `src/routes/api/v1`. The API computes every number from the database with the engine in `src/lib/tracking/api` and caches answers in the database, keyed on a data version that moves whenever tracking data changes.
-- **Sign-in**. Supabase Auth with an emailed magic link. Accounts are invite-only: a workspace owner invites people from Settings > Team, and each person gets the role Admin, Member or Viewer.
-- **Database** (`supabase/`). One baseline migration with three schemas: `public` (workspaces and members), `tracking` (creators, accounts, videos, snapshots, daily rollups, collections, payouts, collector runs) and `tracking_cache`. `supabase/README.md` describes it in detail.
-- **Collector** (`scripts/tracking/collect.ts`). Reads TikTok from public pages with yt-dlp and plain page fetches, which costs nothing, and reads Instagram and Facebook through the ScrapeCreators API, which costs credits. After each run it rolls snapshots up into daily rows, copies video covers into a private storage bucket, records a health row, and warms the web app's cache.
-- **First reads** (`scripts/tracking/read-tracked.ts`). An optional companion that reads a newly tracked link within seconds instead of at the next collect.
-- **Warm cron** (`/api/cron/tracking-warm`). Precomputes the busiest pages after the data changes. It is optional and off by default on Vercel (`TRACKING_WARM_CRON=1` at build time turns it on); the collector also warms after each run.
+- The [TanStack Start pages](src/routes/_app/tracking/) use React, Tailwind and shadcn/ui. [API routes](src/routes/api/v1/) call the [tracking engine](src/lib/tracking/api/). Cached answers follow the database’s data version.
+- Supabase provides [workspace, tracking and cache schemas](supabase/README.md) and invite-only sign-in. Owners invite Admins, Members or Viewers under Settings → Team.
+- The [collector](scripts/tracking/collect.ts) rolls snapshots into daily rows, caches covers in private storage, records health and warms the app. [First reads](scripts/tracking/read-tracked.ts) can pick up new links between runs.
 
 ## Manual setup
 
-The quick start does all of this for you. Use these steps if you would rather not create a Supabase access token, or want to see exactly what the setup changes.
+Use these steps instead of `bun run setup`.
 
 ### What you need
 
-- [Bun](https://bun.sh) 1.3 or newer.
-- The [Supabase CLI](https://supabase.com/docs/guides/cli) and a Supabase project.
-- Python 3.10 or newer for yt-dlp, on the machine that runs the collector.
-- A [ScrapeCreators](https://scrapecreators.com) API key if you want Instagram or Facebook. TikTok works without one.
-- A web host. The build targets Vercel by default and can target a plain Node server.
-- Docker, only for the local Supabase stack: the demo data and the database tests.
+Use the [quick start prerequisites](#quick-start). The collector needs Python 3.10+. Docker is only for the local demo and database tests.
 
 ### 1. Install
 
 ```sh
 bun install
-cp .env.example .env
+cp -n .env.example .env
 ```
 
-Every setting is an environment variable. `.env.example` lists them all with a one-line note each. Bun loads `.env` automatically for every script.
+Bun loads `.env` automatically. [.env.example](.env.example) documents the settings.
 
 ### 2. Create the database
 
-Create a Supabase project, then from this folder:
-
-```sh
-supabase link --project-ref <your-project-ref>
-supabase db push
-```
-
-In the Supabase dashboard:
-
-1. Under Data API settings, add `tracking` to the exposed schemas.
-2. Under Authentication > Sign In / Providers, turn off new user sign-ups. The app is invite-only.
-3. Under Authentication > URL Configuration, set the Site URL to your app's address and add `https://<your app>/auth` (and `http://localhost:8080/auth` for local work) to the redirect URLs.
-
-Then fill in `.env` from Project Settings > API: `SUPABASE_URL` and `VITE_SUPABASE_URL` get the project URL, `SUPABASE_PUBLISHABLE_KEY` and `VITE_SUPABASE_PUBLISHABLE_KEY` get the publishable key, and `SUPABASE_SERVICE_ROLE_KEY` gets the service role key. Keep the service role key on servers only.
+Follow [the database setup](supabase/README.md#applying-it-to-a-new-project) to apply migrations, expose `tracking` and disable public sign-ups. From Project Settings → API, set `SUPABASE_URL` and `VITE_SUPABASE_URL` to the project URL, and `SUPABASE_PUBLISHABLE_KEY` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the publishable key. Keep `SUPABASE_SERVICE_ROLE_KEY` server-side only.
 
 ### 3. Create the first user and workspace
 
@@ -201,64 +166,43 @@ Then fill in `.env` from Project Settings > API: `SUPABASE_URL` and `VITE_SUPABA
 bun scripts/bootstrap.ts --email=you@example.com --workspace="My Workspace"
 ```
 
-This creates your user (already confirmed), the workspace, and your owner membership. It is safe to run again. It prints two lines to act on:
-
-- `PLATFORM_OPERATOR_USER_IDS=<your user id>`: set it on the web host so your workspace can invite teammates.
-- `WORKSPACE_ID=<id>`: when this is unset, the collector and the other scripts use the oldest workspace. Any member can create another workspace in the app; when more than one exists the scripts keep using the oldest and print a warning, so set `WORKSPACE_ID` to choose one explicitly.
-
-Add `--invite` to send Supabase's invite email instead of creating a confirmed user.
+Bootstrap creates a confirmed owner and workspace. Reruns are safe. Use `--invite` to send an invitation instead. Use the printed IDs to set `PLATFORM_OPERATOR_USER_IDS` on the host for team invitations and `WORKSPACE_ID` for scripts. Otherwise scripts choose the oldest workspace and warn if several exist.
 
 ### 4. Run the app locally
 
-```sh
-bun run dev
-```
-
-Open http://localhost:8080. The root page sends you to sign-in or to the overview. Enter your email, open the link in the email, and you land in your workspace.
+Run `bun run dev`, open http://localhost:8080 and follow the sign-in link sent to your email.
 
 ### 5. Add what you want to track
 
-- **Accounts**: on All Accounts, use Track Accounts and paste profile links or handles. Every video an account posts is tracked.
-- **Single videos**: on All Videos, use Track Videos and paste video links.
-- **Creators and bonuses**: the Creators page runs one bonus program per workspace. Each video earns the single highest view milestone it reaches within a window after posting, and the page builds a monthly bonus ledger you can download as CSV. Its last three columns say how each line was read (`reading_method`), whether its day-30 count is unconfirmed, and whether its window is still open. There are no default terms. The program is a row in `tracking.creator_groups` that you create once, in the Supabase SQL editor, with your own numbers:
+Use **All Accounts → Track Accounts** for handles or profile links and **All Videos → Track Videos** for individual links.
 
-  ```sql
-  insert into tracking.creator_groups (workspace_id, name, currency, bonus_window_days, milestones)
-  values ('<workspace id>', 'Creator bonus', 'USD', 30,
+Each workspace can have one bonus program. Create it once in the Supabase SQL editor using your own terms. Each video earns its highest milestone within the chosen window. The monthly CSV includes `reading_method`, unconfirmed day-30 counts and open-window flags.
+
+```sql
+insert into tracking.creator_groups (workspace_id, name, currency, bonus_window_days, milestones)
+values ('<workspace id>', 'Creator bonus', 'USD', 30,
           '[{"views": 10000, "cents": 1000}, {"views": 100000, "cents": 5000}]');
-  ```
+```
 
-  After that, workspace owners add creators and link their accounts on the Creators page.
+Owners can then add creators and link accounts on the Creators page.
 
 ### 6. Install yt-dlp and run the collector
 
-The collector checks for one exact yt-dlp version, the one it was tested with (`YTDLP_VERSION` in `scripts/tracking/collect.ts`), with curl-cffi for browser impersonation:
+Install the exact `YTDLP_VERSION` in [collect.ts](scripts/tracking/collect.ts). Set `YTDLP_PATH` if it is outside your `PATH`. Without `SCRAPECREATORS_API_KEY` the collector skips Instagram and Facebook. Check [costs and limits](#costs-and-limits) before live reads.
 
 ```sh
 python3 -m pip install "yt-dlp[default,curl-cffi]==2026.10.26"
+bun scripts/tracking/collect.ts --dry-run  # preview reads and credits without writing
+bun scripts/tracking/collect.ts            # read due items
 ```
 
-If yt-dlp is not on the `PATH`, set `YTDLP_PATH`. Then:
-
-```sh
-bun scripts/tracking/collect.ts --dry-run       # what it would read and the credit budget; writes nothing
-bun scripts/tracking/collect.ts                 # read what is due now
-bun scripts/tracking/collect.ts --mode=full     # read every video once, for the first fill
-```
-
-`--platforms=tiktok` limits a run to one or more platforms. Without `SCRAPECREATORS_API_KEY`, Instagram and Facebook are skipped.
-
-Other scripts for running by hand:
-
-- `bun scripts/tracking/rollup-daily.ts` rebuilds the daily rows from every snapshot.
-- `bun scripts/tracking/cache-thumbnails.ts` copies missing video covers.
-- `bun scripts/tracking/read-tracked.ts` watches for newly tracked links and reads them within seconds. Run it under a process supervisor, or with `--once` from cron. Run it on the same machine as the collector: it detects a running collect through a local lock file, and on another machine both could spend ScrapeCreators credits at the same time.
+Use `--mode=full` for the first fill or `--platforms=tiktok` to limit platforms. `bun scripts/tracking/rollup-daily.ts` rebuilds daily rows and `bun scripts/tracking/cache-thumbnails.ts` fills missing covers. Run `bun scripts/tracking/read-tracked.ts` under a supervisor or with `--once` on the collector machine. Its local lock prevents overlapping paid reads only on that host.
 
 ### 7. Schedule the collector
 
-The collector is built to run every 3 hours at 20 minutes past the hour, New York time: 02:20, 05:20, 08:20, 11:20, 14:20, 17:20, 20:20 and 23:20. Each run decides per platform what is due, so extra runs read nothing new. Two runs never overlap on one machine.
+Choose one scheduler. The collector checks what is due every three hours from 02:20 through 23:20 New York time. The local lock prevents overlap on a single machine.
 
-**Option A: cron on any always-on machine.** For example, with `crontab -e`:
+**Cron** on an always-on machine can also run the optional first-read job.
 
 ```
 CRON_TZ=America/New_York
@@ -266,47 +210,25 @@ CRON_TZ=America/New_York
 * * * * * cd /path/to/viewtally && bun scripts/tracking/read-tracked.ts --once >> read-tracked.log 2>&1
 ```
 
-The second line is optional. If your cron does not support `CRON_TZ`, convert the hours to your machine's zone.
+Convert the hours if your cron ignores `CRON_TZ`.
 
-**Option B: GitHub Actions.** `.github/workflows/collect.yml` runs on that schedule once you set the repository variable `COLLECT_ENABLED` to `true` and add the repository secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Until then scheduled runs are skipped and use no runner minutes. Add `SCRAPECREATORS_API_KEY` for Instagram and Facebook, and optionally `WORKSPACE_ID`, `APP_URL` and `TRACKING_WARM_SECRET`. Credit limits go in repository variables with the `SC_*` names. You can also start a run by hand from the Actions tab, for example with `--dry-run`. GitHub may start scheduled runs a few minutes late, which is fine.
+**[GitHub Actions](.github/workflows/collect.yml)** skips scheduled collection until `COLLECT_ENABLED=true` and the `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` secrets are configured. Set `SC_*` credit limits as repository variables. Store `SCRAPECREATORS_API_KEY`, `WORKSPACE_ID`, `APP_URL` and `TRACKING_WARM_SECRET` as secrets where needed. Use Actions for a manual `--dry-run`. Scheduled starts may run a few minutes late.
 
 ### 8. Deploy the web app
 
-**Vercel.** Import the repository, keep the build command `bun run build`, and set the environment variables from `.env.example` (everything under "Web app"). The build writes Vercel's output format directly and deploys on any plan.
+Use a strong `CRON_SECRET`. Set `APP_URL` to the deployed origin and use the same `TRACKING_WARM_SECRET` on the host and collector so each run warms the app.
 
-On a plan that allows per-minute cron jobs (Hobby allows only daily ones), set `TRACKING_WARM_CRON=1` in the project's environment and redeploy: the build then registers a cron that calls `/api/cron/tracking-warm` every minute, and `CRON_SECRET` must be set so Vercel can call it. Without the cron, pages still show current numbers: the collector warms the cache after each run, and a page whose data changed without a warm shows the previous numbers for a few seconds while it refreshes itself. What you lose is speed on the first visit after a new UTC day or a new deployment, which is computed on request instead of read from the cache.
+On **Vercel**, import the repo, build with `bun run build` and set the Web app values from `.env.example`. The default skips cron. To enable the minute-by-minute warm route on a supporting plan, set `TRACKING_WARM_CRON=1` and `CRON_SECRET`, then redeploy. Without cron the collector still warms after each run. The first visit after deployment or UTC rollover may be slower, and a changed page may briefly show cached data.
 
-**Any Node host.** Build with `NITRO_PRESET=node-server bun run build` and start with `node .output/server/index.mjs` (it listens on `PORT`, default 3000).
-
-The shared response cache keys on the Vercel deployment id. On another host it stays off against a hosted Supabase database: every page is computed on request, and the warms have nothing to do. The app works the same, only slower on large workspaces. Against a database that is not on `supabase.co`, such as a self-hosted Supabase, set `API_CACHE_BUILD` to a new value for each build to turn the cache on, and call the warm route every minute from any scheduler:
+On **Node**, build with `NITRO_PRESET=node-server bun run build` and start with `node .output/server/index.mjs` (`PORT` defaults to 3000). Hosted Supabase disables the shared cache outside Vercel. For self-hosted Supabase outside `supabase.co`, set a unique `API_CACHE_BUILD` per build and schedule this each minute.
 
 ```sh
-curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://<your app>/api/cron/tracking-warm
+curl -fsS -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/tracking-warm"
 ```
-
-Once deployed, set `APP_URL` and `TRACKING_WARM_SECRET` for the collector (the same `TRACKING_WARM_SECRET` as on the web host) so each run warms the app.
 
 ## Development
 
-```sh
-bun run lint        # ESLint and Prettier, zero warnings
-bun run typecheck
-bun run test        # unit and route tests
-bun run build
-```
-
-`.github/workflows/ci.yml` runs the same four on every pull request. The database tests need Docker:
-
-```sh
-supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
-supabase db reset   # only if the stack holds demo or other data: it deletes it
-supabase test db
-LOCAL_SUPABASE_TESTS=1 bunx vitest run src/lib/tracking/api/day30.integration.test.ts
-```
-
-`.github/workflows/db.yml` does this in CI. Integration suites skip unless `LOCAL_SUPABASE_TESTS=1`; the other variables under "Tests only" in `.env.example` (`LOCAL_API_URL`, `LOCAL_DB_CONTAINER`, `SCRAPECREATORS_BASE_URL`, `LIVE_TIKTOK_URL`, `SHOW_OUTPUT`, `GOLDEN_UPDATE`) tune them. After a schema change, `bun run db:types` regenerates `src/integrations/supabase/types.ts` from the local stack. [CONTRIBUTING.md](CONTRIBUTING.md) covers the checks, the local stack and the screenshots in more detail.
-
-To report a security problem, see [SECURITY.md](SECURITY.md).
+Run the [four CI checks](CONTRIBUTING.md#the-checks) before a PR. See [database tests](CONTRIBUTING.md#database-tests) for Docker, integration opt-in and type regeneration. [.env.example](.env.example) lists test-only variables. Report security problems through [SECURITY.md](SECURITY.md).
 
 ## License
 
